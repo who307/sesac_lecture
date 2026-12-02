@@ -11,10 +11,13 @@ build/
 
 # 에디터 개인 설정
 .vscode/
+.idea/
 
 # Python
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
 
-# 환경변수 (API 키 등)
-.env
+# 벡터 DB (노트북 실행 시 생성)
+.chroma-lab/
+chroma-lab/
