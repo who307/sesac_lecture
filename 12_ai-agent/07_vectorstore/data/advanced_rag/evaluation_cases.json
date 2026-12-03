@@ -1,0 +1,61 @@
+[
+  {
+    "case_id": "code-refund",
+    "question": "RFD-24H 규정의 처리 기준을 알려줘.",
+    "expected_ids": [
+      "rule-rfd-24h"
+    ]
+  },
+  {
+    "case_id": "code-recording",
+    "question": "REC-LINK 안내는 어떤 내용인가요?",
+    "expected_ids": [
+      "rule-rec-link"
+    ]
+  },
+  {
+    "case_id": "code-lab",
+    "question": "LAB-SAT 운영 기준을 확인하고 싶어요.",
+    "expected_ids": [
+      "rule-lab-sat"
+    ]
+  },
+  {
+    "case_id": "refund-paraphrase",
+    "question": "강의 시작 두 시간 전에 못 간다고 연락하면 낸 돈을 얼마나 돌려받나요?",
+    "expected_ids": [
+      "policy-refund",
+      "rule-rfd-24h"
+    ]
+  },
+  {
+    "case_id": "weekend-paraphrase",
+    "question": "주말 중 토요일에 공부할 공간은 몇 시까지 열려 있나요?",
+    "expected_ids": [
+      "policy-hours",
+      "rule-lab-sat"
+    ]
+  },
+  {
+    "case_id": "missed-class",
+    "question": "결석해서 놓친 수업을 나중에 영상으로 다시 볼 수 있는 기간이 궁금해요.",
+    "expected_ids": [
+      "policy-recording",
+      "rule-rec-7d"
+    ]
+  },
+  {
+    "case_id": "loader-role",
+    "question": "PDF 원본에서 본문과 출처 정보를 읽어 준비하는 도구는 무엇인가요?",
+    "expected_ids": [
+      "guide-loader"
+    ]
+  },
+  {
+    "case_id": "overlap-role",
+    "question": "문서를 잘랐을 때 경계에서 내용이 끊기지 않게 일부를 겹치는 이유가 뭔가요?",
+    "expected_ids": [
+      "guide-splitter"
+    ]
+  }
+]

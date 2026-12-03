@@ -1,0 +1,82 @@
+[
+  {
+    "chunk_id": "policy-refund",
+    "source": "center_policy.txt",
+    "text": "수강 취소는 수업 시작 24시간 전까지 신청해야 전액 환불된다.\n수업 시작 24시간 이내에 취소하면 결제 금액의 50퍼센트가 환불된다.\n수업이 시작된 이후에는 해당 회차 수강료가 환불되지 않는다."
+  },
+  {
+    "chunk_id": "policy-recording",
+    "source": "center_policy.txt",
+    "text": "결석한 수강생은 수업일로부터 7일 동안 녹화 영상을 볼 수 있다.\n녹화 영상 링크는 등록한 이메일로 수업 다음 날 오전 10시에 발송된다.\n녹화 영상은 다른 사람에게 공유할 수 없다."
+  },
+  {
+    "chunk_id": "policy-hours",
+    "source": "center_policy.txt",
+    "text": "실습실은 평일 오전 9시부터 오후 9시까지 운영한다.\n토요일 운영 시간은 오전 10시부터 오후 5시까지이며 일요일은 휴무다."
+  },
+  {
+    "chunk_id": "guide-rag",
+    "source": "course_guide.txt",
+    "text": "RAG는 Retrieval-Augmented Generation의 약자다.\nRAG 시스템은 질문과 관련된 문서를 먼저 검색하고 검색 결과를 LLM의 Context로 전달한다.\n이 방식은 사내 규정처럼 모델이 미리 학습하지 않은 정보로 답할 때 유용하다."
+  },
+  {
+    "chunk_id": "guide-loader",
+    "source": "course_guide.txt",
+    "text": "Document Loader는 PDF, TXT, 웹 페이지 같은 원본에서 텍스트와 metadata를 읽는다.\nmetadata에는 파일명, 페이지 번호, 작성일 같은 출처 정보를 저장할 수 있다.\n출처 정보가 있으면 사용자가 답변의 근거를 다시 확인할 수 있다."
+  },
+  {
+    "chunk_id": "guide-splitter",
+    "source": "course_guide.txt",
+    "text": "Text Splitter는 긴 문서를 검색하기 좋은 작은 chunk로 나눈다.\nchunk가 지나치게 크면 불필요한 내용이 함께 검색되고 지나치게 작으면 문맥이 끊어진다.\nchunk overlap은 앞 chunk의 일부를 다음 chunk에 겹쳐 문맥 손실을 줄인다."
+  },
+  {
+    "chunk_id": "guide-embedding",
+    "source": "course_guide.txt",
+    "text": "Embedding은 텍스트의 의미를 숫자 벡터로 표현한다.\nVectorStore는 문서 벡터를 저장하고 질문 벡터와 가까운 문서를 찾는다.\nRetriever는 검색 개수 top_k 같은 규칙을 적용해 관련 문서를 반환한다."
+  },
+  {
+    "chunk_id": "rule-rfd-full",
+    "source": "center_rule_codes.txt",
+    "text": "RFD-FULL 규정: 수업 시작 24시간 전까지 취소를 신청하면 전액 환불된다."
+  },
+  {
+    "chunk_id": "rule-rfd-24h",
+    "source": "center_rule_codes.txt",
+    "text": "RFD-24H 규정: 수업 시작 24시간 이내에 취소하면 결제 금액의 50퍼센트가 환불된다."
+  },
+  {
+    "chunk_id": "rule-rfd-start",
+    "source": "center_rule_codes.txt",
+    "text": "RFD-START 규정: 수업이 시작된 이후에는 해당 회차 수강료가 환불되지 않는다."
+  },
+  {
+    "chunk_id": "rule-rec-7d",
+    "source": "center_rule_codes.txt",
+    "text": "REC-7D 규정: 결석한 수강생은 수업일로부터 7일 동안 녹화 영상을 볼 수 있다."
+  },
+  {
+    "chunk_id": "rule-rec-link",
+    "source": "center_rule_codes.txt",
+    "text": "REC-LINK 규정: 녹화 영상 링크는 등록한 이메일로 수업 다음 날 오전 10시에 발송된다."
+  },
+  {
+    "chunk_id": "rule-rec-share",
+    "source": "center_rule_codes.txt",
+    "text": "REC-SHARE 규정: 녹화 영상은 다른 사람에게 공유할 수 없다."
+  },
+  {
+    "chunk_id": "rule-lab-weekday",
+    "source": "center_rule_codes.txt",
+    "text": "LAB-WEEKDAY 규정: 실습실은 평일 오전 9시부터 오후 9시까지 운영한다."
+  },
+  {
+    "chunk_id": "rule-lab-sat",
+    "source": "center_rule_codes.txt",
+    "text": "LAB-SAT 규정: 토요일 실습실 운영 시간은 오전 10시부터 오후 5시까지다."
+  },
+  {
+    "chunk_id": "rule-lab-sun",
+    "source": "center_rule_codes.txt",
+    "text": "LAB-SUN 규정: 일요일에는 실습실을 운영하지 않는다."
+  }
+]
