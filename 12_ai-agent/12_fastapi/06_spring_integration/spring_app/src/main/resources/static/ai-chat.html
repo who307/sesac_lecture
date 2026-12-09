@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>센터 안내 — 대화 이어가기</title>
+    <style>
+        body { max-width: 720px; margin: 48px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.6; }
+        input, textarea { box-sizing: border-box; width: 100%; padding: 10px; font: inherit; }
+        textarea { min-height: 100px; }
+        button { padding: 10px 20px; margin-top: 12px; cursor: pointer; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f5f7; padding: 20px; }
+    </style>
+</head>
+<body>
+<h1>대화 이어가기 — 선택 실습</h1>
+<p>같은 대화 ID를 사용하면 앞에서 말한 내용을 이어서 질문할 수 있습니다.</p>
+<p><a href="ai.html">기본 RAG 실습으로 돌아가기</a></p>
+<form id="conversation-form">
+    <label for="conversation-id">대화 ID</label>
+    <input id="conversation-id" value="student-a" required maxlength="64" pattern="[A-Za-z0-9_-]{1,64}">
+    <label for="question">질문</label>
+    <textarea id="question" required maxlength="1000">내 이름은 민수야. 짧게 인사해줘.</textarea>
+    <button id="send" type="submit">질문 보내기</button>
+</form>
+<p id="mode">실제 대화 기억은 서버의 live 모드에서 확인합니다.</p>
+<pre id="answer" role="status">응답을 기다립니다.</pre>
+<script>
+    const form = document.getElementById("conversation-form");
+    const answer = document.getElementById("answer");
+    const mode = document.getElementById("mode");
+    const send = document.getElementById("send");
+    let activeId = null;
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const id = document.getElementById("conversation-id").value.trim();
+        const question = document.getElementById("question").value.trim();
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(id) || !question) return;
+        if (activeId !== id) {
+            activeId = id;
+            answer.textContent = "";
+        }
+        send.disabled = true;
+        mode.textContent = "응답을 받는 중입니다.";
+        try {
+            const response = await fetch(`/api/ai/conversations/${encodeURIComponent(id)}/answers`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({question}),
+            });
+            const data = await response.json().catch(() => null);
+            if (!response.ok) throw new Error(data?.message || `요청 처리 실패 (HTTP ${response.status})`);
+            if (typeof data?.answer !== "string" || !["mock", "live"].includes(data.mode)) {
+                throw new Error("서버 응답 형식을 확인하세요.");
+            }
+            answer.textContent += `[${id}] 사용자: ${question}\n도우미: ${data.answer}\n\n`;
+            mode.textContent = data.mode === "live" ? "대화 기록을 사용하는 실제 응답" : "모의 응답 — 대화 저장·모델 호출 없음";
+        } catch (error) {
+            mode.textContent = error.message;
+        } finally {
+            send.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>

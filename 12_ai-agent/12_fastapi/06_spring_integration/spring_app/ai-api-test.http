@@ -1,0 +1,61 @@
+### Spring을 통해 질문 전달 (FastAPI AI 서버가 8003에서 실행 중이어야 합니다.)
+POST http://localhost:8080/api/ai/answers
+Content-Type: application/json
+
+{
+  "question": "Spring과 FastAPI는 어떤 역할을 나눠 맡나요?"
+}
+
+### 공백 질문을 FastAPI에 직접 보내기 (422)
+POST http://127.0.0.1:8003/api/v1/ai/answers
+Content-Type: application/json
+
+{
+  "question": "   "
+}
+
+### 같은 공백 질문을 Spring에 보내기 (400, INVALID_QUESTION)
+POST http://localhost:8080/api/ai/answers
+Content-Type: application/json
+
+{
+  "question": "   "
+}
+
+### FastAPI 연결 끊김 확인 (FastAPI만 종료하고 Spring을 켠 상태에서 503)
+POST http://localhost:8080/api/ai/answers
+Content-Type: application/json
+
+{
+  "question": "Spring과 FastAPI는 어떤 역할을 나눠 맡나요?"
+}
+
+### 필수 RAG: 수업 정책 근거와 파일명이 포함되는지 확인 (live)
+POST http://localhost:8080/api/ai/answers
+Content-Type: application/json
+
+{"question":"수업 시작 24시간 이내에 취소하면 얼마를 돌려받나요?"}
+
+### 선택 대화: A에 이름 알려 주기 (live)
+POST http://localhost:8080/api/ai/conversations/student-a/answers
+Content-Type: application/json
+
+{"question":"내 이름은 민수야. 짧게 인사해줘."}
+
+### 선택 대화: 같은 A에서 이름 묻기
+POST http://localhost:8080/api/ai/conversations/student-a/answers
+Content-Type: application/json
+
+{"question":"내 이름이 뭐야?"}
+
+### 선택 대화: B는 A의 이름을 알면 안 됨
+POST http://localhost:8080/api/ai/conversations/student-b/answers
+Content-Type: application/json
+
+{"question":"내 이름이 뭐야?"}
+
+### 선택 대화: 정책 검색도 대화 안에서 사용
+POST http://localhost:8080/api/ai/conversations/student-a/answers
+Content-Type: application/json
+
+{"question":"토요일 실습실은 몇 시까지 열려 있나요?"}

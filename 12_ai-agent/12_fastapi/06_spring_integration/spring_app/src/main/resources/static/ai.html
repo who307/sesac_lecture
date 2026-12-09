@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spring → FastAPI → LLM</title>
+    <style>
+        body { max-width: 720px; margin: 48px auto; padding: 0 20px; font-family: sans-serif; line-height: 1.6; }
+        textarea { box-sizing: border-box; width: 100%; min-height: 120px; padding: 12px; font: inherit; }
+        button { padding: 10px 20px; margin-top: 12px; cursor: pointer; }
+        pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f5f7; padding: 20px; }
+        #mode { font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>센터 안내 RAG</h1>
+<p>질문은 Spring으로 보내고, Spring이 FastAPI에 전달합니다.</p>
+<p><a href="ai-chat.html">선택 실습: 대화 이어가기</a></p>
+<form id="question-form">
+    <label for="question">질문</label>
+    <textarea id="question" required maxlength="1000">수업 시작 24시간 이내에 취소하면 얼마를 돌려받나요?</textarea>
+    <button id="send" type="submit">질문 보내기</button>
+</form>
+<p id="mode">기본 설정은 모의 응답입니다. 실제 LLM을 호출하지 않습니다.</p>
+<pre id="answer" role="status">응답을 기다립니다.</pre>
+<script>
+    const form = document.getElementById("question-form");
+    const send = document.getElementById("send");
+    const answer = document.getElementById("answer");
+    const mode = document.getElementById("mode");
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const question = document.getElementById("question").value.trim();
+        if (!question) {
+            answer.textContent = "질문을 입력하세요.";
+            return;
+        }
+        send.disabled = true;
+        answer.textContent = "응답을 받는 중입니다.";
+        mode.textContent = "";
+        try {
+            const response = await fetch("/api/ai/answers", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({question}),
+            });
+            const data = await response.json().catch(() => null);
+            if (!response.ok) {
+                const message = typeof data?.message === "string" && data.message.trim();
+                throw new Error(message || `요청 처리에 실패했습니다. (HTTP ${response.status})`);
+            }
+            if (typeof data?.answer !== "string" || !["mock", "live"].includes(data.mode)) {
+                throw new Error(`서버 응답 형식을 확인하세요. (HTTP ${response.status})`);
+            }
+            answer.textContent = data.answer;
+            mode.textContent = data.mode === "live" ? "정책·과정 안내 문서를 참고한 실제 응답" : "모의 응답 — 실제 LLM 호출 없음";
+        } catch (error) {
+            answer.textContent = error.message;
+            mode.textContent = "요청 실패";
+        } finally {
+            send.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
